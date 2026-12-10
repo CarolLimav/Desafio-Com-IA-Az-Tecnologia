@@ -1,0 +1,23 @@
+# Maven / Java
+target/
+*.jar
+*.war
+*.class
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Node / Frontend
+node_modules/
+dist/
+*.local
+
+# Sistema / Logs
+*.log
+.DS_Store
+Thumbs.db
