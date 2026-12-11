@@ -4,6 +4,7 @@ import br.com.desafio.compradireta.domain.constant.StatusCompraDireta;
 import br.com.desafio.compradireta.domain.entity.entities.CompraDireta;
 import br.com.desafio.compradireta.domain.exception.RecursoNaoEncontradoException;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.ICompraDiretaDataProvider;
+import br.com.desafio.compradireta.domain.interfaces.integration.INotificacaoCompraDiretaIntegration;
 import br.com.desafio.compradireta.domain.usecase.compradireta.dto.CompraDiretaResumoOutput;
 import br.com.desafio.compradireta.domain.usecase.compradireta.dto.CompraDiretaResumoOutputConverter;
 import br.com.desafio.compradireta.domain.validation.Validator;
@@ -13,6 +14,7 @@ import lombok.Builder;
 public class PublicarCompraDiretaUseCase {
 
     private final ICompraDiretaDataProvider compraDiretaDataProvider;
+    private final INotificacaoCompraDiretaIntegration notificacaoCompraDiretaIntegration;
 
     public CompraDiretaResumoOutput executar(Long id) {
         CompraDireta compraDireta = compraDiretaDataProvider.buscarPorId(id)
@@ -24,8 +26,7 @@ public class PublicarCompraDiretaUseCase {
         compraDireta.setStatus(StatusCompraDireta.PUBLICADA);
         CompraDireta compraDiretaSalva = compraDiretaDataProvider.salvar(compraDireta);
 
-        // TODO (DESAFIO - RabbitMQ): notificar os fornecedores convidados (compraDiretaSalva.getFornecedoresConvidados())
-        // sobre a publicação desta compra direta, usando RabbitMQ. Veja o DESAFIO.md para os requisitos.
+        notificacaoCompraDiretaIntegration.notificarPublicacao(compraDiretaSalva.getId());
 
         return CompraDiretaResumoOutputConverter.converter(compraDiretaSalva);
     }

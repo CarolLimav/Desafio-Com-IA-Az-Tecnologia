@@ -17,11 +17,11 @@ Cadastro de **Compra Direta**: compra pública que dispensa ou torna inexigível
   `CANCELADA` pode ocorrer antes da homologação. Só `RASCUNHO` é editável.
 - **Proposta**: `valorProposto` (`MENOR_PRECO`), `percentualDesconto` (`MAIOR_DESCONTO`) ou
   nenhum (`NAO_SE_APLICA`), sempre com `prazoEntregaDias`.
-- Features em aberto (pontos marcados com `// TODO`):
-  1. Notificar fornecedores via RabbitMQ ao publicar → `PublicarCompraDiretaUseCase`
-     (ver `.agents/rules/mensageria.md`).
-  2. Apurar vencedor com Strategy → `ApurarVencedorCompraDiretaUseCase`
-     (ver `.agents/rules/strategy.md`).
+- Fluxos principais do desafio:
+  1. Notificação de fornecedores via RabbitMQ ao publicar → `PublicarCompraDiretaUseCase` +
+     `NotificarFornecedoresCompraDiretaUseCase` (implementado; ver `.agents/rules/mensageria.md`).
+  2. Apurar vencedor com Strategy (em aberto, marcado com `// TODO`) →
+     `ApurarVencedorCompraDiretaUseCase` (ver `.agents/rules/strategy.md`).
 
 ## 2. Stack
 
@@ -95,7 +95,8 @@ Uma tarefa só termina quando:
 ## 7. Limites — NÃO faça sem pedir
 
 - Alterar regras de negócio do domínio (vínculo modalidade/critério, fluxo de status, mínimos de fornecedores).
-- Editar changesets já existentes (`changelog-001-estrutura.xml`, `changelog-002-carga-dados.xml`).
+- Editar changesets já existentes (`changelog-001-estrutura.xml`, `changelog-002-carga-dados.xml`,
+  `changelog-003-unique-notificacao-fornecedor.xml`).
 - Adicionar ou trocar dependências no `pom.xml` / `package.json`.
 - Alterar contratos dos endpoints existentes ou o frontend.
 - Colocar anotações Spring (`@Service`, `@Component`, `@Autowired`, `@Transactional`…) em `domain/`.

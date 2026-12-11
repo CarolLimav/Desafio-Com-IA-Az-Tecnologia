@@ -3,6 +3,9 @@ package br.com.desafio.compradireta.domain.usecase.compradireta.publicar;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
@@ -11,6 +14,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -21,6 +25,7 @@ import br.com.desafio.compradireta.domain.entity.entities.Fornecedor;
 import br.com.desafio.compradireta.domain.exception.NegocioException;
 import br.com.desafio.compradireta.domain.exception.RecursoNaoEncontradoException;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.ICompraDiretaDataProvider;
+import br.com.desafio.compradireta.domain.interfaces.integration.INotificacaoCompraDiretaIntegration;
 import br.com.desafio.compradireta.domain.usecase.compradireta.dto.CompraDiretaResumoOutput;
 
 @ExtendWith(MockitoExtension.class)
@@ -28,6 +33,8 @@ class PublicarCompraDiretaUseCaseTest {
 
     @Mock
     private ICompraDiretaDataProvider compraDiretaDataProvider;
+    @Mock
+    private INotificacaoCompraDiretaIntegration notificacaoCompraDiretaIntegration;
 
     private PublicarCompraDiretaUseCase publicarCompraDiretaUseCase;
 
@@ -35,6 +42,7 @@ class PublicarCompraDiretaUseCaseTest {
     void setUp() {
         publicarCompraDiretaUseCase = PublicarCompraDiretaUseCase.builder()
                 .compraDiretaDataProvider(compraDiretaDataProvider)
+                .notificacaoCompraDiretaIntegration(notificacaoCompraDiretaIntegration)
                 .build();
     }
 
@@ -48,6 +56,9 @@ class PublicarCompraDiretaUseCaseTest {
         CompraDiretaResumoOutput output = publicarCompraDiretaUseCase.executar(10L);
 
         assertEquals(StatusCompraDireta.PUBLICADA, output.getStatus());
+        InOrder ordem = inOrder(compraDiretaDataProvider, notificacaoCompraDiretaIntegration);
+        ordem.verify(compraDiretaDataProvider).salvar(compraDireta);
+        ordem.verify(notificacaoCompraDiretaIntegration).notificarPublicacao(10L);
     }
 
     @Test
@@ -57,6 +68,9 @@ class PublicarCompraDiretaUseCaseTest {
         when(compraDiretaDataProvider.buscarPorId(10L)).thenReturn(Optional.of(compraDireta));
 
         assertThrows(NegocioException.class, () -> publicarCompraDiretaUseCase.executar(10L));
+
+        verify(compraDiretaDataProvider, never()).salvar(any(CompraDireta.class));
+        verify(notificacaoCompraDiretaIntegration, never()).notificarPublicacao(any());
     }
 
     @Test
@@ -64,6 +78,8 @@ class PublicarCompraDiretaUseCaseTest {
         when(compraDiretaDataProvider.buscarPorId(10L)).thenReturn(Optional.empty());
 
         assertThrows(RecursoNaoEncontradoException.class, () -> publicarCompraDiretaUseCase.executar(10L));
+
+        verify(notificacaoCompraDiretaIntegration, never()).notificarPublicacao(any());
     }
 
     private CompraDireta compraDiretaEmRascunho(Fornecedor fornecedor) {

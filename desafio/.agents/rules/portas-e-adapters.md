@@ -19,10 +19,9 @@ O domínio só acessa recurso externo por uma **porta** (interface) declarada no
   `@Component`/`@Repository`/`@Autowired`.
 - A porta NÃO DEVE expor tipos de Spring (`Page`, `Pageable`, `Specification`…).
 
-## Integrações (recursos externos não-banco) — decisão para as features
+## Integrações (recursos externos não-banco)
 
-Ainda não existe nenhuma integração no código. Para RabbitMQ (e qualquer próximo recurso externo)
-adotamos o mesmo formato dos data providers:
+Para RabbitMQ e qualquer próximo recurso externo, adotamos o mesmo formato dos data providers:
 
 - Porta: `domain/interfaces/integration/I<Assunto>Integration.java`
   (ex.: `INotificacaoCompraDiretaIntegration`).
@@ -37,6 +36,9 @@ adotamos o mesmo formato dos data providers:
 - Impl: `adapter/gateway/dataprovider/notificacao/NotificacaoFornecedorDataProviderImpl.java`
 - Repo: `adapter/gateway/dataprovider/notificacao/NotificacaoFornecedorJpaRepository.java`
 - Ligação: `application/factory/dataprovider/DataProviderFactory#notificacaoFornecedorDataProvider`
+- Integração RabbitMQ: `INotificacaoCompraDiretaIntegration` →
+  `adapter/gateway/integration/notificacao/NotificacaoCompraDiretaIntegrationImpl.java` →
+  `application/factory/integration/IntegrationFactory#notificacaoCompraDiretaIntegration`
 
 ## Contraexemplo
 

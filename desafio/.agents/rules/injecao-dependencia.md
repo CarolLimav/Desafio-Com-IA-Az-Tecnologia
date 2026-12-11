@@ -7,7 +7,7 @@
 | Bean | Factory (`application/factory/`) |
 |---|---|
 | Data providers | `dataprovider/DataProviderFactory.java` |
-| Integrações (`I<Assunto>Integration`) | `integration/IntegrationFactory.java` (criar ao adicionar a primeira) |
+| Integrações (`I<Assunto>Integration`) | `integration/IntegrationFactory.java` |
 | Extended use cases | `extended/ExtendedUseCaseFactory.java` |
 | Use cases de compra direta | `usecase/CompraDiretaUseCaseFactory.java` |
 | Use cases de proposta | `usecase/PropostaUseCaseFactory.java` |

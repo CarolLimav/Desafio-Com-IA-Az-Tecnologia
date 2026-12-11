@@ -8,6 +8,7 @@ import br.com.desafio.compradireta.domain.interfaces.dataprovider.ICompraDiretaD
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IFornecedorDataProvider;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IPropostaDataProvider;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IUnidadeCompradoraDataProvider;
+import br.com.desafio.compradireta.domain.interfaces.integration.INotificacaoCompraDiretaIntegration;
 import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.ApurarVencedorCompraDiretaUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.atualizar.AtualizarCompraDiretaUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.buscar.BuscarCompraDiretaUseCase;
@@ -67,9 +68,12 @@ public class CompraDiretaUseCaseFactory {
     }
 
     @Bean
-    public PublicarCompraDiretaUseCase publicarCompraDiretaUseCase(ICompraDiretaDataProvider compraDiretaDataProvider) {
+    public PublicarCompraDiretaUseCase publicarCompraDiretaUseCase(
+            ICompraDiretaDataProvider compraDiretaDataProvider,
+            INotificacaoCompraDiretaIntegration notificacaoCompraDiretaIntegration) {
         return PublicarCompraDiretaUseCase.builder()
                 .compraDiretaDataProvider(compraDiretaDataProvider)
+                .notificacaoCompraDiretaIntegration(notificacaoCompraDiretaIntegration)
                 .build();
     }
 

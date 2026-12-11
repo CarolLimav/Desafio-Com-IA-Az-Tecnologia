@@ -4,9 +4,7 @@
 `<pkg>/adapter/entrypoint/consumer/**`, `<pkg>/domain/interfaces/integration/**`,
 `backend/src/main/resources/application.yml`
 
-Não há nada de RabbitMQ implementado ainda; o `TODO` em `application.yml` e em
-`PublicarCompraDiretaUseCase` marca o ponto de entrada. As regras abaixo são as decisões do projeto
-para a Feature 1.
+Fluxo implementado para a notificação de fornecedores na publicação de uma compra direta.
 
 ## Fluxo obrigatório
 
@@ -24,8 +22,8 @@ PublicarCompraDiretaUseCase ──porta──▶ I<...>Integration ──▶ <..
 
 ## Topologia e propriedades
 
-- Nomes DEVEM vir de `application.yml`, num bloco próprio (no lugar do `TODO` existente), lido por
-  uma classe `@ConfigurationProperties` em `application/config/rabbitmq/`. Nenhum nome de
+- Nomes DEVEM vir de `application.yml`, num bloco próprio (`app.rabbitmq.notificacao-publicacao`),
+  lido por uma classe `@ConfigurationProperties` em `application/config/rabbitmq/`. Nenhum nome de
   exchange/fila/routing key hardcoded em Java.
 - Declaração (`Exchange`, `Queue`, `Binding`, conversor JSON) DEVE ficar em
   `application/config/rabbitmq/RabbitMQConfig.java` (`@Configuration`), como `SwaggerConfig` e
@@ -61,11 +59,23 @@ PublicarCompraDiretaUseCase ──porta──▶ I<...>Integration ──▶ <..
 ## Erro e reprocessamento
 
 - `NegocioException` / `RecursoNaoEncontradoException` (mensagem inválida, compra inexistente) NÃO
-  DEVEM ser reenfileiradas em loop: vão direto para a DLQ (`AmqpRejectAndDontRequeueException`
-  ou `default-requeue-rejected: false`).
+  DEVEM ser reenfileiradas em loop nem consumir retentativas: o consumidor lança
+  `AmqpRejectAndDontRequeueException` e o `RabbitRetryTemplateCustomizer` em `RabbitMQConfig`
+  classifica essa exceção como não-retentável, encaminhando direto para a DLQ (combinado com
+  `default-requeue-rejected: false`).
 - Falhas transitórias DEVEM ter retentativa limitada (`spring.rabbitmq.listener.simple.retry.*`)
   e, esgotadas, ir para a DLQ.
 - Reprocessar a DLQ (mover de volta para a fila principal) DEVE ser seguro graças à idempotência.
+
+## Exemplos reais no projeto
+
+- Propriedades e topologia: `application/config/rabbitmq/RabbitMQProperties.java` e `RabbitMQConfig.java`
+- Porta e produtor: `domain/interfaces/integration/INotificacaoCompraDiretaIntegration.java`,
+  `adapter/gateway/integration/notificacao/NotificacaoCompraDiretaIntegrationImpl.java` e
+  `CompraDiretaPublicadaMensagem.java`
+- Factory da integração: `application/factory/integration/IntegrationFactory.java`
+- Consumidor e use case: `adapter/entrypoint/consumer/notificacao/NotificacaoCompraDiretaConsumer.java`
+  e `domain/usecase/notificacao/notificar/NotificarFornecedoresCompraDiretaUseCase.java`
 
 ## Testes
 
