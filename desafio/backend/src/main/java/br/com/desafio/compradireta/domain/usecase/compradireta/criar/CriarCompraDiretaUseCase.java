@@ -15,9 +15,9 @@ import br.com.desafio.compradireta.domain.interfaces.dataprovider.ICategoriaComp
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.ICompraDiretaDataProvider;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IFornecedorDataProvider;
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IUnidadeCompradoraDataProvider;
-import br.com.desafio.compradireta.domain.usecase.compradireta.criar.converter.ItemCompraDiretaConverter;
 import br.com.desafio.compradireta.domain.usecase.compradireta.dto.CompraDiretaResumoOutput;
 import br.com.desafio.compradireta.domain.usecase.compradireta.dto.CompraDiretaResumoOutputConverter;
+import br.com.desafio.compradireta.domain.usecase.compradireta.dto.ItemCompraDiretaConverter;
 import br.com.desafio.compradireta.domain.usecase.extended.compradireta.validarregras.IValidarRegrasCompraDiretaExtendedUseCase;
 import br.com.desafio.compradireta.domain.validation.Validator;
 import lombok.Builder;

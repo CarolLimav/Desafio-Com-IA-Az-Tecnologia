@@ -1,11 +1,10 @@
-package br.com.desafio.compradireta.domain.usecase.compradireta.criar.converter;
+package br.com.desafio.compradireta.domain.usecase.compradireta.dto;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 import br.com.desafio.compradireta.domain.entity.entities.CompraDireta;
 import br.com.desafio.compradireta.domain.entity.entities.ItemCompraDireta;
-import br.com.desafio.compradireta.domain.usecase.compradireta.dto.ItemCompraDiretaInput;
 
 public final class ItemCompraDiretaConverter {
 

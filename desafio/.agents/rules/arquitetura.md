@@ -64,6 +64,7 @@ falar com uma porta (`domain/interfaces/...`); o `RabbitTemplate` fica no adapte
 
 ## Observações (estado atual, não regras)
 
-- `ItemCompraDiretaConverter` existe duplicado e idêntico em `compradireta/criar/converter/` e
-  `compradireta/atualizar/converter/`. Ao criar algo compartilhado entre ações, use
-  `usecase/<agregado>/dto/` (como `CompraDiretaResumoOutputConverter`), não duplique.
+- Converters compartilhados entre ações moram em `usecase/<agregado>/dto/` (como
+  `CompraDiretaResumoOutputConverter` e `ItemCompraDiretaConverter`, unificado a partir das
+  cópias anteriores em `criar/converter/` e `atualizar/converter/`). Não duplique converters
+  entre ações.
