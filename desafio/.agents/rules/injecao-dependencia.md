@@ -12,7 +12,7 @@
 | Use cases de compra direta | `usecase/CompraDiretaUseCaseFactory.java` |
 | Use cases de proposta | `usecase/PropostaUseCaseFactory.java` |
 | Use cases de consulta de cadastros auxiliares (fornecedor, unidade, categoria, notificação) | `usecase/DominioUseCaseFactory.java` |
-| Estratégias de apuração | factory do agregado `compradireta` (ver `strategy.md`) |
+| Estratégias e resolvedor de apuração | `usecase/CompraDiretaUseCaseFactory.java` (ver `strategy.md`) |
 
 ## Regras
 

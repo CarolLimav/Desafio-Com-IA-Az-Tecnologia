@@ -20,8 +20,8 @@ Cadastro de **Compra Direta**: compra pública que dispensa ou torna inexigível
 - Fluxos principais do desafio:
   1. Notificação de fornecedores via RabbitMQ ao publicar → `PublicarCompraDiretaUseCase` +
      `NotificarFornecedoresCompraDiretaUseCase` (implementado; ver `.agents/rules/mensageria.md`).
-  2. Apurar vencedor com Strategy (em aberto, marcado com `// TODO`) →
-     `ApurarVencedorCompraDiretaUseCase` (ver `.agents/rules/strategy.md`).
+  2. Apuração de vencedor com Strategy → `ApurarVencedorCompraDiretaUseCase` +
+     `domain/usecase/compradireta/apurar/estrategia/**` (implementado; ver `.agents/rules/strategy.md`).
 
 ## 2. Stack
 

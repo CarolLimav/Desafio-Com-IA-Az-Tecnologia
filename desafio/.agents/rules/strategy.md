@@ -3,8 +3,8 @@
 **Escopo:** `<pkg>/domain/usecase/compradireta/apurar/**`,
 `<pkg>/application/factory/usecase/CompraDiretaUseCaseFactory.java`
 
-O ponto de entrada é o `TODO` em `ApurarVencedorCompraDiretaUseCase`. Estas são as decisões do
-projeto para a Feature 2.
+Implementação do padrão Strategy para apuração do fornecedor vencedor em
+`ApurarVencedorCompraDiretaUseCase`.
 
 ## Regras
 
@@ -49,11 +49,16 @@ projeto para a Feature 2.
 - Teste do use case: mocka data providers e o resolvedor/estratégia; verifica status `HOMOLOGADA`,
   vencedor e `salvar`.
 
-## Exemplo de onde esse tipo de lógica já mora
+## Exemplos reais no projeto
 
-`domain/usecase/extended/compradireta/validarregras/ValidarRegrasCompraDiretaExtendedUseCaseImpl.java`
-— regra de domínio pura, `@Builder`, montada em factory. (Não é o mesmo padrão: é "extended use
-case"; serve de referência de local e estilo.)
+- Interface e resolvedor: `domain/usecase/compradireta/apurar/estrategia/IApuracaoVencedorStrategy.java`,
+  `IApuracaoVencedorStrategyResolver.java` e `ApuracaoVencedorStrategyResolverImpl.java`
+- Estratégias: `MenorPrecoApuracaoStrategy.java`, `MaiorDescontoApuracaoStrategy.java` e
+  `NaoSeAplicaApuracaoStrategy.java` (mesmo pacote `apurar/estrategia/`)
+- Use case e montagem: `ApurarVencedorCompraDiretaUseCase.java` e
+  `application/factory/usecase/CompraDiretaUseCaseFactory.java`
+- Referência complementar de regra pura:
+  `domain/usecase/extended/compradireta/validarregras/ValidarRegrasCompraDiretaExtendedUseCaseImpl.java`
 
 ## Contraexemplo
 

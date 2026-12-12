@@ -1,5 +1,7 @@
 package br.com.desafio.compradireta.application.factory.usecase;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,6 +12,12 @@ import br.com.desafio.compradireta.domain.interfaces.dataprovider.IPropostaDataP
 import br.com.desafio.compradireta.domain.interfaces.dataprovider.IUnidadeCompradoraDataProvider;
 import br.com.desafio.compradireta.domain.interfaces.integration.INotificacaoCompraDiretaIntegration;
 import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.ApurarVencedorCompraDiretaUseCase;
+import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.estrategia.ApuracaoVencedorStrategyResolverImpl;
+import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.estrategia.IApuracaoVencedorStrategy;
+import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.estrategia.IApuracaoVencedorStrategyResolver;
+import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.estrategia.MaiorDescontoApuracaoStrategy;
+import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.estrategia.MenorPrecoApuracaoStrategy;
+import br.com.desafio.compradireta.domain.usecase.compradireta.apurar.estrategia.NaoSeAplicaApuracaoStrategy;
 import br.com.desafio.compradireta.domain.usecase.compradireta.atualizar.AtualizarCompraDiretaUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.buscar.BuscarCompraDiretaUseCase;
 import br.com.desafio.compradireta.domain.usecase.compradireta.cancelar.CancelarCompraDiretaUseCase;
@@ -85,12 +93,37 @@ public class CompraDiretaUseCaseFactory {
     }
 
     @Bean
+    public IApuracaoVencedorStrategy menorPrecoApuracaoStrategy() {
+        return MenorPrecoApuracaoStrategy.builder().build();
+    }
+
+    @Bean
+    public IApuracaoVencedorStrategy maiorDescontoApuracaoStrategy() {
+        return MaiorDescontoApuracaoStrategy.builder().build();
+    }
+
+    @Bean
+    public IApuracaoVencedorStrategy naoSeAplicaApuracaoStrategy() {
+        return NaoSeAplicaApuracaoStrategy.builder().build();
+    }
+
+    @Bean
+    public IApuracaoVencedorStrategyResolver apuracaoVencedorStrategyResolver(
+            List<IApuracaoVencedorStrategy> estrategias) {
+        return ApuracaoVencedorStrategyResolverImpl.builder()
+                .estrategias(estrategias)
+                .build();
+    }
+
+    @Bean
     public ApurarVencedorCompraDiretaUseCase apurarVencedorCompraDiretaUseCase(
             ICompraDiretaDataProvider compraDiretaDataProvider,
-            IPropostaDataProvider propostaDataProvider) {
+            IPropostaDataProvider propostaDataProvider,
+            IApuracaoVencedorStrategyResolver apuracaoVencedorStrategyResolver) {
         return ApurarVencedorCompraDiretaUseCase.builder()
                 .compraDiretaDataProvider(compraDiretaDataProvider)
                 .propostaDataProvider(propostaDataProvider)
+                .apuracaoVencedorStrategyResolver(apuracaoVencedorStrategyResolver)
                 .build();
     }
 }
