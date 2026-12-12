@@ -96,7 +96,7 @@ Uma tarefa só termina quando:
 
 - Alterar regras de negócio do domínio (vínculo modalidade/critério, fluxo de status, mínimos de fornecedores).
 - Editar changesets já existentes (`changelog-001-estrutura.xml`, `changelog-002-carga-dados.xml`,
-  `changelog-003-unique-notificacao-fornecedor.xml`).
+  `changelog-003-unique-notificacao-fornecedor.xml`, `changelog-004-carga-demonstracao.xml`).
 - Adicionar ou trocar dependências no `pom.xml` / `package.json`.
 - Alterar contratos dos endpoints existentes ou o frontend.
 - Colocar anotações Spring (`@Service`, `@Component`, `@Autowired`, `@Transactional`…) em `domain/`.
