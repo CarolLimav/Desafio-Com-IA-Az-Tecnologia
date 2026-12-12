@@ -48,10 +48,12 @@ Get-ChildItem domain -Recurse -Filter *.java | Where-Object FullName -notmatch "
 
 ## Exemplo correto
 
-`domain/usecase/compradireta/publicar/PublicarCompraDiretaUseCase.java` depende só de
-`ICompraDiretaDataProvider` (porta do domínio). A implementação JPA
-(`adapter/gateway/dataprovider/compradireta/CompraDiretaDataProviderImpl.java`) é ligada a ela em
-`application/factory/dataprovider/DataProviderFactory.java`.
+`domain/usecase/compradireta/publicar/PublicarCompraDiretaUseCase.java` depende só das portas do
+domínio `ICompraDiretaDataProvider` e `INotificacaoCompraDiretaIntegration`. As implementações
+(`adapter/gateway/dataprovider/compradireta/CompraDiretaDataProviderImpl.java` e
+`adapter/gateway/integration/notificacao/NotificacaoCompraDiretaIntegrationImpl.java`) são ligadas
+a elas em `application/factory/dataprovider/DataProviderFactory.java` e
+`application/factory/integration/IntegrationFactory.java`.
 
 ## Contraexemplo
 

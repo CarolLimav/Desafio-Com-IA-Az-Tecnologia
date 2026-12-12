@@ -22,8 +22,11 @@ Implementação do padrão Strategy para apuração do fornecedor vencedor em
   que escolha o algoritmo pelo critério. Ele pede a estratégia ao resolvedor e a executa.
 - A resolução DEVE ser polimórfica: a factory recebe `List<interface>` (todos os `@Bean`
   de estratégia) e monta o resolvedor indexando por `getCriterio()`. O resolvedor DEVE lançar
-  `NegocioException` se não houver estratégia para o critério e DEVE falhar na subida se houver
-  duas para o mesmo critério.
+  `NegocioException` se não houver estratégia para o critério (ou critério nulo). Erros de montagem
+  na subida (lista de estratégias nula, estratégia sem critério ou duas estratégias para o mesmo
+  critério) DEVEM lançar `IllegalStateException` no construtor do resolvedor para impedir o
+  bootstrap — esta é a única exceção não-domínio admitida em `domain/` (ver `use-case.md`), pois
+  trata falha de configuração e não deve virar HTTP 422.
 - Adicionar um 4º critério DEVE exigir apenas: novo valor no enum + nova classe de estratégia +
   novo `@Bean`. Nenhuma linha do use case muda.
 - Após apurar, o use case DEVE: `setFornecedorVencedor(proposta.getFornecedor())`,

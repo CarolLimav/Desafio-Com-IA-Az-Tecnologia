@@ -9,9 +9,8 @@
   `master.xml` (`<include file="..." relativeToChangelogFile="true"/>`).
 - Toda mudança de banco DEVE ser um **arquivo novo** `changelog-NNN-<descricao>.xml` (próximo
   número: `005`) incluído no **final** de `master.xml`.
-- NÃO DEVE editar `changelog-001-estrutura.xml`, `changelog-002-carga-dados.xml`,
-  `changelog-003-unique-notificacao-fornecedor.xml` nem `changelog-004-carga-demonstracao.xml`:
-  já foram aplicados e o checksum quebraria a subida.
+- NÃO DEVE editar qualquer changeset já incluído no `master.xml` (ex.: `changelog-001` a
+  `changelog-004`): já foram aplicados e o checksum quebraria a subida.
 - Cada `changeSet` DEVE ter `id="NNN-<verbo>-<objeto>"` (sequencial dentro do arquivo, ex.:
   `001-criar-unique-notificacao-fornecedor`) e `author="desafio"`.
 - Nomes: tabelas e colunas em `snake_case`; FK `fk_<tabela>_<referencia>`; unique

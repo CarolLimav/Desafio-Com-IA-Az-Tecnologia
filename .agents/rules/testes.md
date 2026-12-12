@@ -15,7 +15,8 @@
 - Estrutura AAA (Arrange, Act, Assert) separada por **linha em branco**, sem comentários
   `// Arrange`. Ver `RegistrarPropostaUseCaseTest#deveRegistrarPropostaComSucessoQuando...`.
 - Classes com dependências: `@ExtendWith(MockitoExtension.class)`, dependências com `@Mock`, objeto
-  testado montado em `@BeforeEach void setUp()` **pelo builder** do Lombok (não `@InjectMocks`).
+  testado montado em `@BeforeEach void setUp()` **pelo builder** do Lombok nas classes de `domain/`
+  (ou por construtor explícito em adapters, que não usam `@Builder`) — nunca `@InjectMocks`.
 - Classes sem dependências (ex.: extended use case, estratégias): sem Mockito, instância via
   `builder().build()` no `setUp()`. Ver `ValidarRegrasCompraDiretaExtendedUseCaseImplTest`.
 
@@ -26,13 +27,18 @@
 | portas `I<Nome>DataProvider` | entidades (`CompraDireta.builder()...`, `Fornecedor.builder()...`) |
 | portas `I<Nome>Integration` | Inputs, Outputs, converters, `Validator` |
 | interfaces de extended use case (`IValidarRegras...`) quando testa o use case que o usa | enums |
-| estratégias quando testa o use case que as resolve | |
+| resolvedor e estratégias (`IApuracaoVencedorStrategyResolver`, `IApuracaoVencedorStrategy`) quando testa o use case que as aciona | |
 
 - `salvar` mockado DEVE devolver o argumento:
   `when(dp.salvar(any(X.class))).thenAnswer(inv -> inv.getArgument(0));`
 - Efeito colateral (salvou, publicou, não duplicou) DEVE ser verificado com `verify(...)`,
   `verify(..., never())` ou `ArgumentCaptor`. Ex.: `CriarCompraDiretaUseCaseTest` verifica
   `validarRegrasCompraDiretaExtendedUseCase.executar(...)` e `compraDiretaDataProvider.salvar(...)`.
+- Antes de escrever asserções sobre um Output ou entidade, DEVE conferir a definição real da classe
+  (nunca assumir getters de memória). Em especial, `CompraDiretaResumoOutput` não expõe
+  `fornecedorVencedor` nem `dataHomologacao`: para verificar vencedor e homologação (ex.: em
+  `ApurarVencedorCompraDiretaUseCaseTest`), valide os campos de resumo no Output e faça asserções na
+  entidade `CompraDireta` passada ao `salvar` (instância ou `ArgumentCaptor`).
 - Massa de teste repetida DEVE ir para método `private` de fábrica no próprio teste
   (ex.: `compraDiretaEmRascunho(...)` em `PublicarCompraDiretaUseCaseTest`).
 - Testes unitários NÃO DEVEM subir contexto Spring (`@SpringBootTest`), banco nem RabbitMQ.

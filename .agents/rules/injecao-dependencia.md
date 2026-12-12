@@ -11,7 +11,7 @@
 | Extended use cases | `extended/ExtendedUseCaseFactory.java` |
 | Use cases de compra direta | `usecase/CompraDiretaUseCaseFactory.java` |
 | Use cases de proposta | `usecase/PropostaUseCaseFactory.java` |
-| Use cases de consulta de cadastros auxiliares (fornecedor, unidade, categoria, notificação) | `usecase/DominioUseCaseFactory.java` |
+| Use cases de cadastros auxiliares e notificações (fornecedor, unidade, categoria, notificação) | `usecase/DominioUseCaseFactory.java` |
 | Estratégias e resolvedor de apuração | `usecase/CompraDiretaUseCaseFactory.java` (ver `strategy.md`) |
 
 ## Regras
@@ -38,9 +38,12 @@
 
 ```java
 @Bean
-public PublicarCompraDiretaUseCase publicarCompraDiretaUseCase(ICompraDiretaDataProvider compraDiretaDataProvider) {
+public PublicarCompraDiretaUseCase publicarCompraDiretaUseCase(
+        ICompraDiretaDataProvider compraDiretaDataProvider,
+        INotificacaoCompraDiretaIntegration notificacaoCompraDiretaIntegration) {
     return PublicarCompraDiretaUseCase.builder()
             .compraDiretaDataProvider(compraDiretaDataProvider)
+            .notificacaoCompraDiretaIntegration(notificacaoCompraDiretaIntegration)
             .build();
 }
 ```

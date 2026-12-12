@@ -27,7 +27,7 @@ Se faltar alguma, pergunte antes de gerar código.
 5. **Use case**: `@Builder`, dependências `private final` (interfaces), um `public executar(...)`,
    validações com `Validator`, `orElseThrow(RecursoNaoEncontradoException)`.
 6. **Factory**: adicione `@Bean` em `application/factory/usecase/<Agregado>UseCaseFactory.java`
-   (ou `DominioUseCaseFactory` para consultas de cadastros auxiliares) usando o builder.
+   (ou `DominioUseCaseFactory` para cadastros auxiliares e notificações) usando o builder.
 7. **Teste**: `backend/src/test/java/.../domain/usecase/<agregado>/<acao>/<Classe>Test.java` com
    `@ExtendWith(MockitoExtension.class)`, `@Mock` nas portas, `setUp()` via builder, um teste de
    sucesso + um por regra de `Validator` + um de recurso não encontrado.

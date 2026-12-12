@@ -24,8 +24,9 @@
 - **Única exceção ao Output:** use case acionado só por consumidor de mensageria (sem controller,
   ex.: o que persiste `NotificacaoFornecedor`) DEVE retornar `void`, pois ninguém consome a
   resposta. Ele continua recebendo `Long id` ou Input e NUNCA retorna entidade.
-- DEVE depender apenas de portas (`I<Nome>DataProvider`, `I<Nome>Integration`) e de interfaces de
-  extended use case — nunca de implementações concretas de adapter.
+- DEVE depender apenas de portas (`I<Nome>DataProvider`, `I<Nome>Integration`), interfaces de
+  extended use case ou resolvedores de estratégia do domínio (ex.: `IApuracaoVencedorStrategyResolver`)
+  — nunca de implementações concretas de adapter.
 
 ## Validação e erros
 
@@ -35,7 +36,9 @@
 - Recurso não encontrado DEVE usar
   `dataProvider.buscarPorId(id).orElseThrow(() -> new RecursoNaoEncontradoException("<Recurso> não encontrado(a)"))`.
 - NÃO DEVE lançar `IllegalArgumentException`, `RuntimeException` genérica ou retornar `null` para
-  sinalizar erro.
+  sinalizar erro de negócio. Única exceção admitida em `domain/`: `IllegalStateException` no
+  construtor de componentes de montagem (como `ApuracaoVencedorStrategyResolverImpl`, ver
+  `strategy.md`) para impedir a subida da aplicação em caso de configuração inválida.
 
 ## Input / Output / converter
 
